@@ -1,0 +1,2289 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE COAT WARRIORS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All CSS styles remain the same as in the original file */
+        :root {
+            --primary-blue: #1a56db;
+            --secondary-blue: #0ea5e9;
+            --dark-blue: #1e3a8a;
+            --light-blue: #dbeafe;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-teal: #14b8a6;
+            --accent-yellow: #fbbf24;
+            --accent-amber: #f59e0b;
+            --vibrant-blue: #3b82f6;
+            --vibrant-green: #22c55e;
+            --vibrant-purple: #a855f7;
+            --vibrant-pink: #e879f9;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            --gradient-green: linear-gradient(135deg, var(--accent-green), #34d399);
+            --gradient-orange: linear-gradient(135deg, var(--accent-orange), #f97316);
+            --gradient-red: linear-gradient(135deg, var(--accent-red), #f87171);
+            --gradient-purple: linear-gradient(135deg, var(--accent-purple), #a78bfa);
+            --gradient-pink: linear-gradient(135deg, var(--accent-pink), #f472b6);
+            --gradient-teal: linear-gradient(135deg, var(--accent-teal), #2dd4bf);
+            --gradient-yellow: linear-gradient(135deg, var(--accent-yellow), #f59e0b);
+            --gradient-vibrant: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 2px 5px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 5px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px;
+            color: #1e3a8a;
+            font-size: 8.25px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 9px;
+        }
+
+        .logo h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5px;
+            background: var(--gradient-vibrant);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.525rem;
+        }
+
+        .page {
+            background: white;
+            border-radius: 9px;
+            padding: 9px;
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            display: none;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(10px);
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .promo-banner {
+            background: var(--gradient-vibrant);
+            color: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            margin-bottom: 11.25px;
+            text-align: center;
+            font-size: 0.45rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            z-index: 1;
+        }
+
+        .promo-banner h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-banner p {
+            line-height: 1.4;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group {
+            margin-bottom: 6px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 1.5px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            font-size: 0.525rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 4.5px 6.75px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            font-size: 0.525rem;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.15);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .password-container .form-input {
+            padding-right: 22.5px;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 7.5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-blue);
+            font-size: 0.525rem;
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5px 7.5px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            gap: 3px;
+            width: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(26, 86, 219, 0.2);
+        }
+
+        .btn-contact {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-purple {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-red {
+            background: var(--gradient-red);
+            color: white;
+        }
+
+        .btn-red:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-orange {
+            background: var(--gradient-orange);
+            color: white;
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+        }
+
+        .error-box {
+            background: #fee2e2;
+            color: var(--accent-red);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-red);
+        }
+
+        .success-box {
+            background: #d1fae5;
+            color: var(--accent-green);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-green);
+        }
+
+        .notification-box {
+            background: #fef3c7;
+            color: #d97706;
+            padding: 7.5px;
+            border-radius: 4.5px;
+            margin-top: 7.5px;
+            font-weight: 600;
+            font-size: 0.525rem;
+            text-align: center;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .quiz-notification {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            box-shadow: var(--shadow-xl);
+            z-index: 1000;
+            display: none;
+            max-width: 225px;
+            border-left: 3.75px solid var(--accent-green);
+            animation: slideInRight 0.3s ease;
+            transform: translateX(100%);
+        }
+
+        .quiz-notification.show {
+            display: block;
+            transform: translateX(0);
+        }
+
+        .quiz-notification.warning {
+            border-left-color: var(--accent-orange);
+        }
+
+        .quiz-notification.error {
+            border-left-color: var(--accent-red);
+        }
+
+        .quiz-notification-content {
+            display: flex;
+            flex-direction: column;
+            gap: 7.5px;
+        }
+
+        .quiz-notification-title {
+            font-weight: 700;
+            font-size: 0.6rem;
+            color: var(--dark-blue);
+        }
+
+        .quiz-notification-message {
+            font-size: 0.525rem;
+            color: #4b5563;
+        }
+
+        .quiz-notification-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .quiz-notification-btn {
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.4875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .quiz-notification-btn.primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .quiz-notification-btn.secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .main-page-buttons {
+            display: grid;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-access-section {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            padding-bottom: 4.5px;
+            border-bottom: 1.5px solid var(--light-blue);
+        }
+
+        .quiz-title-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25px;
+            width: 80%;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 0.525rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .timer-container {
+            display: flex;
+            gap: 4.5px;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .timer, .question-timer {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 2.25px 4.5px;
+            border-radius: 7.5px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+        }
+
+        .timer.total-timer {
+            background: var(--gradient-orange);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4.5px;
+            background: #e5e7eb;
+            border-radius: 2.25px;
+            overflow: hidden;
+            margin-bottom: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 2.25px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(10.5px, 1fr));
+            gap: 2.25px;
+            margin-bottom: 6px;
+        }
+
+        .question-nav-item {
+            width: 10.5px;
+            height: 10.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2.25px;
+            font-weight: 700;
+            font-size: 0.375rem;
+            cursor: pointer;
+            background: white;
+            border: 1.5px solid var(--light-blue);
+            transition: all 0.2s;
+        }
+
+        .question-nav-item.current {
+            background: var(--gradient-vibrant);
+            color: white;
+            border-color: var(--primary-blue);
+            transform: scale(1.1);
+        }
+
+        .question-nav-item.solved {
+            background: var(--gradient-green);
+            color: white;
+            border-color: var(--accent-green);
+        }
+
+        .question-nav-item.visited {
+            background: var(--gradient-orange);
+            color: white;
+            border-color: var(--accent-orange);
+        }
+
+        .question-container {
+            margin-bottom: 6px;
+        }
+
+        .question-text {
+            font-size: 0.5625rem;
+            font-weight: 700;
+            margin-bottom: 4.5px;
+            color: var(--dark-blue);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3px;
+            margin-bottom: 6px;
+        }
+
+        .option {
+            padding: 3.75px 6px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            background: #f8fafc;
+            font-size: 0.525rem;
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: var(--primary-blue);
+            background: #e0f2fe;
+            transform: translateY(-1px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-blue);
+            background: #dbeafe;
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: #d1fae5;
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-red);
+            background: #fee2e2;
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .reasoning {
+            background: #f8fafc;
+            border-radius: 3.75px;
+            padding: 6px;
+            margin-top: 6px;
+            display: none;
+            border-left: 2.25px solid var(--primary-blue);
+            font-size: 0.525rem;
+        }
+
+        .reasoning-title {
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--dark-blue);
+            font-size: 0.5625rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 9px;
+        }
+
+        .nav-btn {
+            padding: 3.75px 5.25px;
+            border-radius: 3.75px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-size: 0.525rem;
+            display: flex;
+            align-items: center;
+            gap: 2.25px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            color: white;
+        }
+
+        .btn-reasoning {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-reasoning.disabled {
+            background: #dc3545;
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-reasoning.disabled:hover {
+            background: #dc3545;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-submit {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .results-header-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3.75px;
+            margin-bottom: 9px;
+        }
+
+        .results-header-buttons .btn {
+            padding: 3px 4.5px;
+            font-size: 0.4875rem;
+            width: 100%;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f8fafc, #e0f2fe);
+            border-radius: 6px;
+            padding: 9px;
+            text-align: center;
+            margin-bottom: 9px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-vibrant);
+        }
+
+        .result-card h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: var(--dark-blue);
+        }
+
+        .result-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.525rem;
+            margin-top: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-card th, .result-card td {
+            padding: 3.75px;
+            border: 1px solid #dbeafe;
+            text-align: left;
+        }
+
+        .result-card th {
+            background-color: var(--light-blue);
+            font-weight: 600;
+        }
+
+        .result-card td {
+            background-color: #f8fafc;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5px;
+            margin-top: 9px;
+        }
+
+        .all-mcqs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11.25px;
+        }
+
+        .all-mcq-item {
+            padding: 7.5px;
+            border: 1px solid var(--light-blue);
+            border-radius: 6px;
+            background: #f8fafc;
+            position: relative;
+        }
+
+        .all-mcq-item .question-text {
+            color: var(--dark-blue);
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .all-mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 4.5px;
+        }
+
+        .all-mcq-option {
+            font-size: 0.525rem;
+            padding: 3px 4.5px;
+            border-radius: 3px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .all-mcq-option.correct {
+            background: #d1fae5;
+            color: var(--accent-green);
+            font-weight: 600;
+            border-color: #a7f3d0;
+        }
+
+        .all-mcq-reasoning {
+            margin-top: 6px;
+            font-size: 0.525rem;
+            color: #4b5563;
+            padding: 6px;
+            background: #f8fafc;
+            border-radius: 3px;
+            border-left: 2.25px solid var(--primary-blue);
+        }
+
+        .all-mcq-reasoning strong {
+            color: var(--dark-blue);
+        }
+
+        .quick-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            gap: 6px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            border-radius: 4.5px;
+            padding: 6px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 2px solid var(--primary-blue);
+        }
+
+        .stat-card.correct {
+            border-top-color: var(--accent-green);
+        }
+
+        .stat-card.incorrect {
+            border-top-color: var(--accent-red);
+        }
+
+        .stat-card.unanswered {
+            border-top-color: var(--accent-orange);
+        }
+
+        .stat-value {
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 1.5px;
+        }
+
+        .stat-label {
+            font-size: 0.4875rem;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .performance-meter {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+
+        .performance-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        @media (max-width: 768px) {
+            .quiz-header {
+                flex-direction: column;
+                gap: 4.5px;
+                align-items: flex-start;
+            }
+            
+            .navigation-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-top: 3.75px;
+                justify-content: flex-end;
+                width: 100%;
+            }
+            
+            .quiz-title-container {
+                width: 100%;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+            }
+            
+            .promo-banner {
+                padding: 9px;
+            }
+            
+            .promo-banner h2 {
+                font-size: 0.6rem;
+            }
+            
+            .promo-banner p {
+                font-size: 0.4125rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-notification" id="quiz-notification">
+        <div class="quiz-notification-content">
+            <div class="quiz-notification-title" id="notification-title">Quiz Progress Found</div>
+            <div class="quiz-notification-message" id="notification-message">You have an unfinished quiz. Do you want to continue where you left off?</div>
+            <div class="quiz-notification-actions">
+                <button class="quiz-notification-btn secondary" id="notification-no">Start Fresh</button>
+                <button class="quiz-notification-btn primary" id="notification-yes">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <h1>WHITE COAT WARRIORS</h1>
+            <p>Excellence in Educational Assessment</p>
+        </div>
+
+        <div id="signin-page" class="page active">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-lock"></i> Access Test</h2>
+            <p>Sign in or use your access code</p>
+            
+            <div class="main-page-buttons">
+                <button class="btn btn-primary" onclick="showQuizAccessForm()">
+                    <i class="fas fa-key"></i>
+                    <span>Sign In with Quiz Access Code</span>
+                </button>
+                <button class="btn btn-primary" onclick="showRegistrationPage()">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Sign Up to Get Quiz Access</span>
+                </button>
+                <button class="btn btn-purple" onclick="showDeveloperAccessForm()">
+                    <i class="fas fa-code"></i>
+                    <span>Developer Access</span>
+                </button>
+            </div>
+            
+            <div id="developer-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-user-secret"></i> Developer Login</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="developerPassword" class="form-input" placeholder="Enter the Developer Password">
+                    <i class="fas fa-eye-slash input-icon" id="toggleDeveloperPassword"></i>
+                </div>
+                <button class="btn btn-purple" onclick="checkDeveloperPassword()">
+                    <span>Log In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="dev-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid developer password.
+                </div>
+            </div>
+            
+            <div id="quiz-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-key"></i> Enter Quiz Access Code</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="quizAccessCode" class="form-input" placeholder="Enter your 12-Digit Quiz Access Code here">
+                    <i class="fas fa-eye-slash input-icon" id="toggleQuizAccessCode"></i>
+                </div>
+                <button class="btn btn-primary" onclick="accessQuiz(document.getElementById('quizAccessCode').value)">
+                    <span>Access Quiz</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="quiz-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid quiz access code.
+                </div>
+            </div>
+            
+        </div>
+
+        <div id="registration-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-user-edit"></i> Student Registration</h2>
+            <p>Please provide your details to register</p>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user"></i> Student Name</label>
+                <input type="text" id="studentName" class="form-input" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user-friends"></i> Father Name</label>
+                <input type="text" id="fatherName" class="form-input" placeholder="Enter your father's name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-phone"></i> Mobile Number (WhatsApp)</label>
+                <input type="tel" id="mobile" class="form-input" placeholder="+92XXXXXXXXXX">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-city"></i> City / District</label>
+                <input type="text" id="city" class="form-input" placeholder="Enter your city/district">
+            </div>
+            <button class="btn btn-primary" onclick="handleRegistration()">
+                <span>Submit to Get Access to Quiz</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-red" style="margin-top: 3.75px;" onclick="showPage('signin-page')">
+                <i class="fas fa-chevron-left"></i> Back to Home
+            </button>
+        </div>
+
+        <div id="quiz-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+
+            <div class="quiz-header">
+                <div class="quiz-title-container">
+                    <h2 id="quiz-title"></h2>
+                    <div class="quiz-info">
+                        <span><i class="fas fa-book"></i> Subject: <span id="quiz-subject">English Grammar</span></span>
+                        <span><i class="fas fa-clock"></i> Per MCQ: <span id="per-mcq-time">1</span> Minute</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timer-container">
+                <div class="timer" id="question-timer">60</div>
+                <div class="timer total-timer" id="timer">40:00</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="quiz-progress"></div>
+            </div>
+
+            <div class="question-nav" id="question-nav"></div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-container" id="options-container"></div>
+                <div class="reasoning" id="reasoning">
+                    <div class="reasoning-title"><i class="fas fa-lightbulb"></i> Explanation:</div>
+                    <div id="reasoning-text"></div>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="nav-btn btn-back" onclick="navigateQuestion('prev')">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="nav-btn btn-next" onclick="navigateQuestion('next')">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-btn btn-reasoning disabled" id="reasoning-btn" onclick="toggleReasoning()">
+                    <i class="fas fa-lightbulb"></i> Reasoning
+                </button>
+                <button class="nav-btn btn-submit" onclick="submitTest()">
+                    Submit <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="results-page" class="page">
+            <div class="results-header-buttons">
+                <a id="website-link" href="#" target="_blank" class="btn btn-primary"><i class="fas fa-globe"></i> Website</a>
+                <a id="whatsapp-contact-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp Contact</a>
+                <a id="whatsapp-community-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fas fa-users"></i> Whatsapp Community</a>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-card correct">
+                    <div class="stat-value" id="correct-count">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card incorrect">
+                    <div class="stat-value" id="incorrect-count">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-card unanswered">
+                    <div class="stat-value" id="unanswered-count">0</div>
+                    <div class="stat-label">Unanswered</div>
+                </div>
+            </div>
+            
+            <div class="performance-meter">
+                <div class="performance-fill" id="performance-fill"></div>
+            </div>
+            
+            <div class="result-card">
+                <h2><i class="fas fa-user-graduate"></i> Student Information</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-info-table"></tbody>
+                </table>
+            </div>
+
+            <div class="result-card">
+                <h2><i class="fas fa-chart-bar"></i> Test Results</h2>
+                <table>
+                    <tbody id="quiz-results-table"></tbody>
+                </table>
+            </div>
+            
+            <div class="result-actions">
+                <button class="btn btn-primary" onclick="restartTest()">
+                    <i class="fas fa-redo"></i> Retake Full Test
+                </button>
+                <button class="btn btn-primary" onclick="retakeIncorrect()">
+                    <i class="fas fa-bolt"></i> Retake Incorrect Questions
+                </button>
+                <button class="btn btn-primary" onclick="viewAllMcqs()">
+                    <i class="fas fa-clipboard-list"></i> View All MCQs
+                </button>
+            </div>
+        </div>
+
+        <div id="all-mcqs-page" class="page">
+            <h2><i class="fas fa-list-alt"></i> All MCQs and Solutions</h2>
+            <div class="all-mcqs-list" id="all-mcqs-list"></div>
+            <button class="btn btn-primary" onclick="showPage('results-page')">
+                <i class="fas fa-arrow-left"></i> Back to Results
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html><script>// ***************************************************************
+// !! IMPORTANT: GOOGLE APPS SCRIPT URL FOR DATA LOGGING !!
+const SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2N316gzPWvSV7_59Mjx49idXLH8Sc7S_S0nHhvGjYxhhGjTm8UBnsRB4VGgeuluL0/exec';
+// ***************************************************************
+
+// Quiz Data
+const quizData_WCW_PHY_03 = [
+    {
+        question: "Q1: A fundamental aspect of magnetism states that materials creating an invisible magnetic field also possess the ability to attract specific types of metallic substances. Which statement accurately describes this property?",
+        options: [
+            "They repel all non-metallic materials uniformly.",
+            "They solely attract materials like copper and aluminum.",
+            "They are capable of attracting ferromagnetic materials such as iron.",
+            "They only affect other magnets through repulsion."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that magnets are materials that produce an invisible magnetic field, capable of attracting ferromagnetic materials (like iron)."
+    },
+    {
+        question: "Q2: The document explicitly mentions a unique characteristic regarding magnetic poles that is fundamentally non-existent. What is this characteristic?",
+        options: [
+            "The existence of a transient magnetic pole.",
+            "The practical application of magnetic dipoles.",
+            "The non-existence of a magnetic monopole.",
+            "The repulsion between dissimilar magnetic poles."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that a crucial concept highlighted is the non-existence of a magnetic monopole."
+    },
+    {
+        question: "Q3: Oersted's discovery in 1819 established a groundbreaking connection between electricity and magnetism. What was the core finding of this discovery?",
+        options: [
+            "Magnetic fields can generate electric currents under specific conditions.",
+            "An electric current consistently diminishes any existing magnetic field.",
+            "An electric current is inherently responsible for producing a magnetic field.",
+            "Stationary electric charges create static magnetic fields."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that Oersted's discovery in 1819 demonstrated that an electric current produces a magnetic field."
+    },
+    {
+        question: "Q4: When visualizing the magnetic field around a current-carrying wire, iron filings are often used. What distinct pattern do these filings form?",
+        options: [
+            "Straight lines parallel to the wire.",
+            "Random, irregular clusters.",
+            "Elongated ovals perpendicular to the wire.",
+            "Concentric circles around the wire."
+        ],
+        correctAnswer: 3,
+        reasoning: "The Book theory states that experiments show iron filings form concentric circles, indicating the shape of the magnetic field around a current-carrying wire."
+    },
+    {
+        question: "Q5: The SI unit for magnetic field, also known as magnetic induction or magnetic flux density, is defined based on fundamental physical quantities. What is this unit equivalent to?",
+        options: [
+            "Joules per meter.",
+            "Watts per Ampere.",
+            "Newtons per Ampere-meter.",
+            "Volts per second."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the SI unit for magnetic field (also called magnetic induction or magnetic flux density) is the Tesla (T), equivalent to N/(A·m)."
+    },
+    {
+        question: "Q6: For a current-carrying conductor placed within a uniform magnetic field, the magnetic force it experiences becomes zero under a very specific orientation. When does this occur?",
+        options: [
+            "When the conductor's length is minimal.",
+            "When the conductor is perpendicular to the field.",
+            "When the current direction is parallel to the magnetic field.",
+            "When the current is exceptionally high."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the force is zero when the wire is parallel to the field (θ=0°)."
+    },
+    {
+        question: "Q7: A Tesla is specifically defined by the magnetic induction required to produce a certain force under precise conditions. Which set of conditions accurately defines one Tesla?",
+        options: [
+            "A 1 meter wire with 1 Ampere current parallel to the field experiencing 1 Newton force.",
+            "A 1 meter wire with 1 Ampere current perpendicular to the field experiencing 1 Newton force.",
+            "A 1 centimeter wire with 1 milliampere current perpendicular to the field experiencing 1 Newton force.",
+            "A 1 meter wire with 1 Ampere current at a 45-degree angle to the field experiencing 1 Newton force."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states that a Tesla is defined as the magnetic induction when a 1m wire carrying 1A current perpendicular to the field experiences a 1N force."
+    },
+    {
+        question: "Q8: Magnetic Flux is a scalar quantity defined by the interaction between magnetic induction and a specific area. What is its SI unit?",
+        options: [
+            "Tesla per meter.",
+            "Ampere-meter squared.",
+            "Weber.",
+            "Newton-meter."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the SI unit for magnetic flux is the Weber (Wb)."
+    },
+    {
+        question: "Q9: Magnetic flux through a surface reaches its maximum value when the orientation of the surface relative to the magnetic field lines is specific. How must the area vector be aligned for maximum flux?",
+        options: [
+            "Perpendicular to the magnetic field.",
+            "At a 45-degree angle to the magnetic field.",
+            "Parallel to the magnetic field.",
+            "Opposite to the magnetic field."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that magnetic flux is maximum when the area vector is parallel to the magnetic field (θ=0°, surface perpendicular to B)."
+    },
+    {
+        question: "Q10: Ampere's Circuital Law provides a fundamental relationship for determining magnetic field density. For what type of current and field regions is this law particularly useful?",
+        options: [
+            "Variable currents in non-uniform magnetic field regions.",
+            "Alternating currents in external magnetic fields.",
+            "Steady currents in uniform magnetic field regions.",
+            "Static charges creating electric fields."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that Ampere's Circuital Law is particularly useful for determining magnetic flux density for steady currents in uniform magnetic field regions."
+    },
+    {
+        question: "Q11: The permeability of vacuum, represented by μ₀, is a fundamental constant in electromagnetism. What is its numerical value and corresponding SI units?",
+        options: [
+            "8.85 × 10⁻¹² Farads per meter.",
+            "9 × 10⁹ Newton-meter squared per Coulomb squared.",
+            "4π × 10⁻⁷ Tesla-meter per Ampere.",
+            "6.67 × 10⁻¹¹ Newton-meter squared per kilogram squared."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that μ₀ is the permeability of vacuum, a constant with a value of 4π × 10⁻⁷ T·m/A (or Wb/A·m)."
+    },
+    {
+        question: "Q12: A solenoid is characterized as a specific type of coil. What is its physical form and what kind of magnetic field does it primarily produce along its axis?",
+        options: [
+            "A flat circular loop producing a radial field.",
+            "A single straight wire producing a uniform external field.",
+            "A coil wound in the form of a helix producing a reasonably uniform and strong magnetic field along its axis.",
+            "A set of parallel plates producing a weak external field."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that a solenoid is a coil wound in the form of a helix. When current passes through it, it produces a reasonably uniform and strong magnetic field along its axis."
+    },
+    {
+        question: "Q13: An 'ideal solenoid' possesses specific characteristics regarding its magnetic field. How is its external magnetic field described in comparison to its internal field?",
+        options: [
+            "External field is stronger and uniform, internal field is weaker.",
+            "External field is nearly zero, internal field is uniform.",
+            "Both external and internal fields are uniform and equally strong.",
+            "External field is highly varied, internal field is absent."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states that an ideal solenoid (closely spaced turns, length much greater than radius) has a nearly zero external field and a uniform internal field."
+    },
+    {
+        question: "Q14: For a charged particle to experience a magnetic force, two conditions must be met regarding its state and interaction with the magnetic field. What are these conditions?",
+        options: [
+            "It must be stationary and in a non-uniform field.",
+            "It must be moving and have a component of velocity perpendicular to the field.",
+            "It must be moving parallel to the field and carry a negative charge.",
+            "It must be stationary and in a uniform field."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states that a moving charged particle experiences a magnetic force, whereas a stationary charge does not. This force also requires a component of the particle's velocity to be perpendicular to the magnetic field."
+    },
+    {
+        question: "Q15: When a charged particle's initial velocity is perfectly aligned with a uniform magnetic field, what is the magnitude of the magnetic force it experiences?",
+        options: [
+            "Maximum.",
+            "Non-existent.",
+            "Depends solely on its mass.",
+            "Twice the centripetal force."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states that the force on a moving charged particle is zero when its velocity is parallel to the field (θ=0°)."
+    },
+    {
+        question: "Q16: The Right-Hand Rule I is specifically employed to determine the direction of a magnetic field. What does the thumb represent in this rule when applied to a current-carrying wire?",
+        options: [
+            "The direction of the magnetic field.",
+            "The direction of conventional current.",
+            "The direction of the force on the wire.",
+            "The strength of the magnetic field."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states that Right-Hand Rule I: if the thumb points in the direction of conventional current, the curled fingers indicate the direction of the magnetic field lines."
+    },
+    {
+        question: "Q17: Practical applications of magnetic recording media are widespread. Which of the following is NOT listed as an example in the document?",
+        options: [
+            "VHS tapes.",
+            "Audio cassettes.",
+            "Compact Discs (CDs).",
+            "Magnetic strips on credit/debit/ATM cards."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that practical applications of magnetic recording media, such as VHS tapes, audio cassettes, floppy disks, hard disks, and the magnetic strips on credit/debit/ATM cards, are introduced. Compact Discs are not mentioned."
+    },
+    {
+        question: "Q18: The document mentions a specific constant used in Ampere's Circuital Law for calculations in a vacuum. What is this constant called?",
+        options: [
+            "Permittivity of free space.",
+            "Magnetic susceptibility.",
+            "Permeability of vacuum.",
+            "Coulomb's constant."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that μ₀ is the permeability of vacuum."
+    },
+    {
+        question: "Q19: When considering magnetic flux through a surface, what is the condition for it to be minimum or zero?",
+        options: [
+            "When the area vector is parallel to the magnetic field.",
+            "When the magnetic induction is exceptionally strong.",
+            "When the area vector is perpendicular to the magnetic field.",
+            "When the surface area is very large."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that magnetic flux is minimum/zero when the area vector is perpendicular to the magnetic field (θ=90°, surface parallel to B)."
+    },
+    {
+        question: "Q20: The Right-Hand Rule III is specifically used to determine a characteristic of a solenoid's magnetic field. What does the extended thumb indicate when fingers are curled in the direction of current?",
+        options: [
+            "The direction of the solenoid's North pole.",
+            "The strength of the internal magnetic field.",
+            "The direction of current flow in a single turn.",
+            "The magnitude of the external magnetic field."
+        ],
+        correctAnswer: 0,
+        reasoning: "The Book theory states that Right-Hand Rule III helps determine the direction of the solenoid's magnetic field: curled fingers in the direction of current, extended thumb points to the North pole."
+    },
+    {
+        question: "Q21: A charged particle entering a uniform magnetic field with its initial velocity exactly perpendicular to the field lines will exhibit a specific type of trajectory. What is this trajectory?",
+        options: [
+            "A parabolic path.",
+            "A straight line parallel to the field.",
+            "A helical path.",
+            "A circular trajectory."
+        ],
+        correctAnswer: 3,
+        reasoning: "The Book theory states that when a charged particle moves with its initial velocity *perpendicular* to a uniform magnetic field, the magnetic force acts as a centripetal force, causing the particle to move in a circular trajectory."
+    },
+    {
+        question: "Q22: If the current passing through a long straight wire is doubled, how would the magnetic field strength at a fixed radial distance from the wire be affected, assuming all other factors remain constant?",
+        options: [
+            "It would decrease by half.",
+            "It would remain unchanged.",
+            "It would double.",
+            "It would quadruple."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the magnetic field around a long straight current-carrying wire is directly proportional to the current, so doubling the current would double the field strength."
+    },
+    {
+        question: "Q23: Consider a current-carrying wire placed in a uniform magnetic field. If the length of the wire segment within the field is halved, while the current and field strength are kept constant and the wire remains perpendicular to the field, how would the magnetic force on the wire change?",
+        options: [
+            "It would quadruple.",
+            "It would be halved.",
+            "It would remain the same.",
+            "It would double."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states that the force on a current-carrying conductor is directly proportional to its length in the field. Halving the length would halve the force."
+    },
+    {
+        question: "Q24: A permanent magnet is characterized by a specific property regarding its magnetic field. What is this defining characteristic?",
+        options: [
+            "It requires an external current to generate its field.",
+            "It only produces a magnetic field when heated.",
+            "It creates its own persistent magnetic field.",
+            "Its magnetic field is purely transient."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that a permanent magnet creates its own persistent magnetic field."
+    },
+    {
+        question: "Q25: If a loop enclosing a steady current is configured such that the magnetic field lines around its path are integrated according to Ampere's Law, how would the permeability of vacuum relate to the enclosed current and the integrated field?",
+        options: [
+            "It is inversely proportional to the enclosed current.",
+            "It is directly proportional to the integrated field and the path length.",
+            "It is directly proportional to the integrated field and inversely proportional to the enclosed current.",
+            "It is independent of the enclosed current."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states Ampere's Circuital Law as ΣB·ΔL = μ₀I. This implies that μ₀ is proportional to the integrated magnetic field (ΣB·ΔL) and inversely proportional to the enclosed current (I)."
+    },
+    {
+        question: "Q26: A charged particle moves with a certain velocity perpendicular to a uniform magnetic field. If the charge of the particle is doubled, how would its angular velocity of revolution be affected, assuming mass, velocity, and magnetic field remain constant?",
+        options: [
+            "It would be halved.",
+            "It would double.",
+            "It would remain the same.",
+            "It would quadruple."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states that the angular velocity of a charged particle in circular motion is directly proportional to the charge of the particle. Doubling the charge would double the angular velocity."
+    },
+    {
+        question: "Q27: If the magnetic field strength inside an ideal solenoid is to be increased, without altering the physical dimensions of the solenoid or the current, what modification would achieve this?",
+        options: [
+            "Decreasing the number of turns per unit length.",
+            "Increasing the total length of the solenoid.",
+            "Increasing the number of turns per unit length.",
+            "Introducing a diamagnetic core."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the magnetic field inside an ideal solenoid is directly proportional to the number of turns per unit length. Increasing this value would increase the field strength."
+    },
+    {
+        question: "Q28: How does the radius of the circular path of a charged particle moving perpendicular to a uniform magnetic field change if its kinetic energy is quadrupled, while its charge and the magnetic field strength remain constant?",
+        options: [
+            "It decreases by a factor of two.",
+            "It remains unchanged.",
+            "It doubles.",
+            "It quadruples."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the radius of the circular path is directly proportional to the particle's velocity. If kinetic energy (proportional to v squared) quadruples, velocity (v) doubles. Therefore, the radius would also double."
+    },
+    {
+        question: "Q29: Consider a current-carrying conductor in a uniform magnetic field. If the magnetic field strength is doubled, and the current in the wire is simultaneously halved, how would the maximum magnetic force experienced by the conductor be affected, assuming its length and orientation remain optimal?",
+        options: [
+            "It would quadruple.",
+            "It would be halved.",
+            "It would remain unchanged.",
+            "It would double."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the force on a conductor is directly proportional to both current and magnetic field strength. Doubling the field and halving the current results in a (2 * 0.5) = 1 factor, meaning the force remains unchanged."
+    },
+    {
+        question: "Q30: A charged particle is moving in a uniform magnetic field. If the particle's mass is doubled and its charge is halved, how would its cyclotron frequency change, assuming velocity and magnetic field strength remain constant and its motion is perpendicular to the field?",
+        options: [
+            "It would double.",
+            "It would be quadrupled.",
+            "It would be halved.",
+            "It would be quartered."
+        ],
+        correctAnswer: 3,
+        reasoning: "The Book theory states that the cyclotron frequency is directly proportional to the charge and inversely proportional to the mass. Doubling the mass and halving the charge would result in a (0.5 / 2) = 0.25 factor, so the frequency would be quartered."
+    },
+    {
+        question: "Q31: If the time period of revolution for a charged particle in a uniform magnetic field is observed to increase, what change in the particle's velocity, assuming its mass, charge, and the magnetic field strength remain constant, would NOT be a contributing factor?",
+        options: [
+            "A decrease in its velocity.",
+            "An increase in its velocity.",
+            "Velocity has no direct effect on the time period.",
+            "Changing the direction of its velocity."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the time period of revolution is independent of the particle's velocity (T = 2πm/qB). Therefore, changing its velocity would not affect the time period, assuming it remains perpendicular to the field."
+    },
+    {
+        question: "Q32: Consider a long straight wire carrying a current. If this wire is immersed in a medium with a relative permeability greater than one, how would the magnetic field strength at a fixed distance from the wire compare to the field strength if it were in a vacuum, assuming the current remains the same?",
+        options: [
+            "It would be weaker.",
+            "It would be stronger.",
+            "It would remain unchanged.",
+            "It would depend on the wire's conductivity."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states that for any other medium, the permeability (μ = μᵣμ₀) of that material is used. If μᵣ > 1, the permeability of the medium (μ) will be greater than μ₀, leading to a stronger magnetic field since B is directly proportional to μ."
+    },
+    {
+        question: "Q33: Magnetic flux is defined as a scalar product involving magnetic induction and area. If the angle between the magnetic induction vector and the area vector is increased from 0 degrees to 90 degrees, what happens to the magnitude of the magnetic flux?",
+        options: [
+            "It increases continuously.",
+            "It decreases continuously.",
+            "It remains constant.",
+            "It first increases then decreases."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states that magnetic flux is given by BAcosθ. As θ increases from 0 to 90 degrees, cosθ decreases from 1 to 0, so the magnetic flux decreases continuously from maximum to zero."
+    },
+    {
+        question: "Q34: If the frequency of revolution of a charged particle in a uniform magnetic field is to be decreased, what modification to the magnetic field strength or the particle's properties (mass, charge) would achieve this, assuming motion perpendicular to the field?",
+        options: [
+            "Increasing the charge.",
+            "Decreasing the magnetic field strength.",
+            "Decreasing the particle's mass.",
+            "Increasing the particle's velocity."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states that the frequency of revolution (cyclotron frequency) is directly proportional to the magnetic field strength (f = qB/2πm). Therefore, decreasing the magnetic field strength would decrease the frequency."
+    },
+    {
+        question: "Q35: In an ideal solenoid, the magnetic field inside is uniform. If the current through the solenoid is halved, and the total number of turns is simultaneously doubled while the solenoid's length remains constant, how would the internal magnetic field strength be affected?",
+        options: [
+            "It would remain unchanged.",
+            "It would be doubled.",
+            "It would be quadrupled.",
+            "It would be halved."
+        ],
+        correctAnswer: 0,
+        reasoning: "The Book theory states that the magnetic field inside an ideal solenoid is proportional to (N/L)I. If current (I) is halved and total turns (N) are doubled, then the product (N/L)I becomes (2N/L)*(I/2) = (N/L)I, meaning the field remains unchanged."
+    },
+    {
+        question: "Q36: Consider a scenario where a charged particle enters a region with both an electric field and a uniform magnetic field. If the magnetic force on the particle is observed to be zero, what can be definitively concluded about the particle's motion relative to the magnetic field?",
+        options: [
+            "Its velocity must be perpendicular to the magnetic field.",
+            "It must be stationary.",
+            "Its velocity must be parallel or anti-parallel to the magnetic field.",
+            "It must be accelerating rapidly."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the magnetic force on a charged particle is zero when its velocity is parallel (θ=0°) to the magnetic field. A stationary charge also experiences no magnetic force, but the question implies it's 'moving' in the context of forces. However, if the force *is* zero, then either it's stationary OR its velocity is parallel to the field."
+    },
+    {
+        question: "Q37: A current-carrying wire forms part of a closed loop. If a magnetic field external to this loop causes a force on the wire, and the current in the wire is then reversed, what is the immediate effect on the direction of the magnetic force on that segment of the wire?",
+        options: [
+            "The force direction remains unchanged.",
+            "The force direction becomes perpendicular to its original direction.",
+            "The force direction reverses.",
+            "The force direction becomes parallel to the magnetic field."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the direction of the force on a current-carrying conductor is determined by Right-Hand Rule II or Fleming's Left Hand Rule. Reversing the conventional current direction (one of the inputs to these rules) will reverse the direction of the resulting force."
+    },
+    {
+        question: "Q38: An inventor claims to have created a device that generates a constant magnetic field from a continuous flow of stationary electric charges. Based on the document's principles, what is the fundamental flaw in this claim?",
+        options: [
+            "Magnetic fields can only be generated by varying electric currents.",
+            "Stationary charges primarily produce electric fields, not magnetic fields.",
+            "Only alternating currents can generate persistent magnetic fields.",
+            "The device violates the principle of magnetic flux conservation."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states that Oersted's discovery demonstrated that an electric *current* produces a magnetic field. It also explicitly states that a stationary charge does not experience a magnetic force, implicitly meaning stationary charges don't *produce* the magnetic field in question, but rather electric fields."
+    },
+    {
+        question: "Q39: Imagine a uniform magnetic field pointing vertically upwards. An electron is launched horizontally into this field. If the electron's velocity vector lies entirely in the horizontal plane, how would its instantaneous acceleration vector be oriented relative to its velocity and the magnetic field?",
+        options: [
+            "Parallel to its velocity.",
+            "Parallel to the magnetic field.",
+            "Perpendicular to both its velocity and the magnetic field.",
+            "Opposite to its velocity."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the magnetic force on a charged particle is perpendicular to both its velocity and the magnetic field. Since force causes acceleration, the acceleration will also be perpendicular to both velocity and the magnetic field."
+    },
+    {
+        question: "Q40: A long straight wire and a solenoid are both designed to produce magnetic fields. If both devices are operating with the same current and the solenoid has a large number of turns per unit length, how would the *uniformity* of the magnetic field compare, very close to the center of each device?",
+        options: [
+            "The wire's field is more uniform than the solenoid's.",
+            "Both fields are equally uniform.",
+            "The solenoid's internal field is more uniform than the wire's field near it.",
+            "The uniformity depends entirely on the material they are made of."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that an ideal solenoid produces a 'reasonably uniform and strong magnetic field along its axis' and for an ideal solenoid, it has a 'uniform internal field'. For a long straight wire, the field forms concentric circles, meaning its direction changes, and strength varies with distance (B = μ₀I / 2πr), making it non-uniform over any significant area compared to the internal solenoid field."
+    },
+    {
+        question: "Q41: Consider a scenario where the magnetic flux through a specific closed surface is continuously monitored. If this flux is observed to increase, what change *cannot* be solely responsible for this observation?",
+        options: [
+            "An increase in the magnetic field strength passing through the surface.",
+            "An increase in the area of the surface perpendicular to the field.",
+            "A change in the orientation of the surface, making its area vector more parallel to the field.",
+            "A decrease in the current flowing through a nearby wire."
+        ],
+        correctAnswer: 3,
+        reasoning: "The Book theory states that magnetic flux (Φ_B = BAcosθ) is directly proportional to B and A, and increases as cosθ approaches 1 (area vector parallel to B). A decrease in current through a *nearby wire* (not within the Amperian loop for the flux calculation, but as a source of B) would decrease the magnetic field B, and thus would decrease, not increase, the flux."
+    },
+    {
+        question: "Q42: A charged particle undergoes circular motion in a uniform magnetic field. If the magnetic field strength is doubled, and the particle's velocity is also doubled, while its mass and charge remain constant, what is the resultant effect on the radius of its circular path?",
+        options: [
+            "It is halved.",
+            "It remains unchanged.",
+            "It doubles.",
+            "It is quadrupled."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states that the radius of the circular path is proportional to velocity and inversely proportional to magnetic field (r = mv/qB). If velocity (v) doubles and magnetic field (B) also doubles, then the radius changes by (2/2) = 1, meaning it remains unchanged."
+    },
+    {
+        question: "Q43: If you need to increase the time period of revolution for a charged particle moving perpendicular to a uniform magnetic field, what independent modification of the particle's properties would achieve this?",
+        options: [
+            "Increasing its charge.",
+            "Increasing its velocity.",
+            "Increasing its mass.",
+            "Decreasing the magnetic field strength."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the time period of revolution is T = 2πm/qB. To increase T, you would need to increase the mass (m), as T is directly proportional to m."
+    },
+    {
+        question: "Q44: Two identical solenoids are constructed, but one is filled with a material having a relative permeability greater than one, while the other remains in a vacuum. If identical currents pass through both, how would the magnetic field inside the core of the solenoid with the material compare to the one in vacuum?",
+        options: [
+            "It would be weaker.",
+            "It would be stronger.",
+            "It would be the same.",
+            "It would only differ at the ends of the solenoid."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states that for any other medium, the permeability (μ = μᵣμ₀) of that material is used. Since the magnetic field inside a solenoid is proportional to μ, a material with μᵣ > 1 would result in a stronger internal magnetic field."
+    },
+    {
+        question: "Q45: When applying Ampere's Circuital Law, if the chosen Amperian path encloses zero net current, what can be concluded about the integrated magnetic field along that closed loop?",
+        options: [
+            "It must be equal to the permeability of vacuum.",
+            "It must be zero.",
+            "It must be maximum.",
+            "It is undefined."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory states Ampere's Circuital Law as ΣB·ΔL = μ₀I. If the enclosed current (I) is zero, then the integrated magnetic field (ΣB·ΔL) must also be zero."
+    },
+    {
+        question: "Q46: A magnetic field can be described as a vector quantity. Which of the following statements about its direction is true, according to Right-Hand Rule I?",
+        options: [
+            "It always points radially outward from a current-carrying wire.",
+            "Its direction is indicated by the thumb when the fingers curl in the direction of conventional current.",
+            "Its direction is perpendicular to the conventional current flow and forms concentric circles.",
+            "It is directed opposite to the flow of conventional current."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that Right-Hand Rule I: if the thumb points in the direction of conventional current, the curled fingers indicate the direction of the magnetic field lines, which form concentric circles perpendicular to the current."
+    },
+    {
+        question: "Q47: If a charged particle with a specific velocity enters a uniform magnetic field such that the magnetic force on it is maximum, what can be inferred about the relative orientation of its velocity vector and the magnetic field vector?",
+        options: [
+            "They are parallel to each other.",
+            "They are anti-parallel to each other.",
+            "They are perpendicular to each other.",
+            "They are at an angle of 45 degrees."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the magnetic force on a charged particle is maximum when the velocity is perpendicular to the field (θ=90°)."
+    },
+    {
+        question: "Q48: Consider a long straight current-carrying wire. If the current is kept constant but the distance from the wire is doubled, how would the magnetic field strength at this new distance compare to the original distance?",
+        options: [
+            "It would be quadrupled.",
+            "It would be doubled.",
+            "It would be halved.",
+            "It would remain the same."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory states that the magnetic field around a long straight current-carrying wire is inversely proportional to the distance (B = μ₀I / 2πr). Doubling the distance would halve the magnetic field strength."
+    },
+    {
+        question: "Q49: The cyclotron frequency is an important parameter for charged particles in magnetic fields. If both the magnetic field strength and the particle's charge are simultaneously doubled, how would this affect the cyclotron frequency, assuming mass remains constant?",
+        options: [
+            "It would be halved.",
+            "It would remain unchanged.",
+            "It would be doubled.",
+            "It would be quadrupled."
+        ],
+        correctAnswer: 3,
+        reasoning: "The Book theory states that the frequency of revolution (cyclotron frequency) is directly proportional to both the charge (q) and the magnetic field strength (B) (f = qB/2πm). Doubling both q and B would result in a (2 * 2) = 4 factor, so the frequency would be quadrupled."
+    },
+    {
+        question: "Q50: A device for magnetic recording relies on specific magnetic properties. Which of the following is NOT an example of such a device mentioned in the document?",
+        options: [
+            "Floppy disks.",
+            "Hard disks.",
+            "Compact Cassette players.",
+            "Optical disc drives."
+        ],
+        correctAnswer: 3,
+        reasoning: "The Book theory states that magnetic recording media includes VHS tapes, audio cassettes, floppy disks, hard disks, and magnetic strips on credit/debit/ATM cards. Optical disc drives are not mentioned as magnetic recording media."
+    }
+];
+
+// Constants
+const QUIZ_ACCESS_CODE = "PreMium-A-12345";
+const DEV_ACCESS_CODE = "Dev-PDA-001";
+const ACADEMY_NAME = "WHITE COAT WORRIORS ";
+const QUIZ_SUBJECT = "Physics ";
+const WEBSITE_LINK = "https://premiumdoctoracademy.com";
+const WHATSAPP_CONTACT = "03287743851";
+const WHATSAPP_COMMUNITY = "https://whatsapp.com/channel/0029VaFCIU6EquiOlXWcNR1X";
+const TIME_PER_MCQ = 60;
+const MARK_PER_MCQ = 1;
+const NEGATIVE_MARKING = 0;
+
+// Global state variables
+let currentQuizId = 'WCW-PHY-03';
+let quizData = quizData_WCW_PHY_03;
+let currentQuestion = 0;
+let userAnswers = Array(quizData.length).fill(null);
+let timeLeft;
+let questionTimeLeft;
+let totalTimeInterval;
+let questionTimeInterval;
+let studentData = {};
+let studentAccessCode = "";
+
+// DOM elements
+const questionNavEl = document.getElementById('question-nav');
+const questionTextEl = document.getElementById('question-text');
+const optionsContainerEl = document.getElementById('options-container');
+const reasoningEl = document.getElementById('reasoning');
+const reasoningTextEl = document.getElementById('reasoning-text');
+const quizTitleEl = document.getElementById('quiz-title');
+const quizSubjectEl = document.getElementById('quiz-subject');
+const perMcqTimeEl = document.getElementById('per-mcq-time');
+const totalTimerEl = document.getElementById('timer');
+const questionTimerEl = document.getElementById('question-timer');
+const quizProgressEl = document.getElementById('quiz-progress');
+const studentInfoTable = document.getElementById('student-info-table');
+const quizResultsTable = document.getElementById('quiz-results-table');
+const allMcqsList = document.getElementById('all-mcqs-list');
+const devPasswordInput = document.getElementById('developerPassword');
+const devErrorBox = document.getElementById('dev-error-box');
+const quizAccessCodeInput = document.getElementById('quizAccessCode');
+const quizAccessErrorBox = document.getElementById('quiz-error-box');
+const toggleDevPasswordIcon = document.getElementById('toggleDeveloperPassword');
+const toggleQuizCodeIcon = document.getElementById('toggleQuizAccessCode');
+const websiteLinkEl = document.getElementById('website-link');
+const whatsappContactLinkEl = document.getElementById('whatsapp-contact-link');
+const whatsappCommunityLinkEl = document.getElementById('whatsapp-community-link');
+const reasoningBtn = document.getElementById('reasoning-btn');
+const quizNotificationEl = document.getElementById('quiz-notification');
+const notificationTitleEl = document.getElementById('notification-title');
+const notificationMessageEl = document.getElementById('notification-message');
+const notificationYesBtn = document.getElementById('notification-yes');
+const notificationNoBtn = document.getElementById('notification-no');
+const correctCountEl = document.getElementById('correct-count');
+const incorrectCountEl = document.getElementById('incorrect-count');
+const unansweredCountEl = document.getElementById('unanswered-count');
+const performanceFillEl = document.getElementById('performance-fill');
+
+
+/**
+ * @description Sends data to the Google Apps Script endpoint.
+ * @param {object} data - The payload containing type ('registration' or 'quiz_result') and data.
+ */
+function sendDataToSheet(data) {
+    if (!SHEET_SCRIPT_URL || SHEET_SCRIPT_URL.includes('YOUR_DEPLOYED_WEB_APP_URL')) {
+        console.error('SHEET_SCRIPT_URL is not configured. Data not sent to Google Sheet.');
+        return Promise.resolve({ success: false, message: 'Script URL not configured.' });
+    }
+
+    return fetch(SHEET_SCRIPT_URL, {
+        method: 'POST',
+        // 'no-cors' is necessary for Apps Script to accept cross-origin POST requests from a web page
+        mode: 'no-cors',
+        cache: 'no-cache',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        // Cannot read response body with 'no-cors', assume request was sent successfully
+        return { success: true, message: 'Request sent to Google Script.' };
+    })
+    .catch(error => {
+        console.error('Sheet Data Send Error:', error);
+        return { success: false, message: 'Failed to send request to Google Script.' };
+    });
+}
+
+
+// Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    const storedStudentData = localStorage.getItem('studentData');
+    if (storedStudentData) {
+        studentData = JSON.parse(storedStudentData);
+        document.getElementById('studentName').value = studentData['Student Name'] || '';
+        document.getElementById('fatherName').value = studentData['Father Name'] || '';
+        document.getElementById('email').value = studentData['Email'] || '';
+        document.getElementById('mobile').value = studentData['Mobile'] || '';
+        document.getElementById('city').value = studentData['City'] || '';
+    }
+    const storedCode = localStorage.getItem('studentAccessCode');
+    if (storedCode) {
+        studentAccessCode = storedCode;
+    }
+    
+    showPage('signin-page');
+    
+    if (toggleDevPasswordIcon) toggleDevPasswordIcon.addEventListener('click', () => togglePasswordVisibility('developerPassword', 'toggleDeveloperPassword'));
+    if (toggleQuizCodeIcon) toggleQuizCodeIcon.addEventListener('click', () => togglePasswordVisibility('quizAccessCode', 'toggleQuizAccessCode'));
+});
+
+function showQuizNotification(title, message, type = 'info') {
+    const allowedNotifications = ['Registration Successful', 'Access Granted', 
+                                 'Quiz Completed!', 'Quiz Reset', 'Registration Error', 'Submission Error', 'Registration Warning'];
+    
+    if (!allowedNotifications.includes(title)) {
+        return;
+    }
+    
+    notificationTitleEl.textContent = title;
+    notificationMessageEl.textContent = message;
+    
+    quizNotificationEl.classList.remove('warning', 'error');
+    
+    if (type === 'warning') {
+        quizNotificationEl.classList.add('warning');
+    } else if (type === 'error') {
+        quizNotificationEl.classList.add('error');
+    }
+    
+    quizNotificationEl.classList.add('show');
+    
+    setTimeout(() => {
+        if (quizNotificationEl.classList.contains('show')) {
+            hideQuizNotification();
+        }
+    }, 5000);
+}
+
+function hideQuizNotification() {
+    quizNotificationEl.classList.remove('show');
+}
+
+function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('.error-box, .success-box').forEach(el => el.style.display = 'none');
+}
+
+function togglePasswordVisibility(inputID, iconID) {
+    const passwordInput = document.getElementById(inputID);
+    const toggleIcon = document.getElementById(iconID);
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    }
+}
+
+function showQuizAccessForm() {
+    document.getElementById('quiz-access-form').style.display = 'flex';
+    document.getElementById('developer-access-form').style.display = 'none';
+}
+
+function showDeveloperAccessForm() {
+    document.getElementById('developer-access-form').style.display = 'flex';
+    document.getElementById('quiz-access-form').style.display = 'none';
+}
+
+function showRegistrationPage() {
+    showPage('registration-page');
+}
+
+// Registration Handler
+function generateAccessCode(studentName, fatherName) {
+    const studentInitials = studentName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const fatherInitials = fatherName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const uniqueId = Math.random().toString(36).substring(2, 7).toUpperCase();
+
+    return `${ACADEMY_NAME.replace(/\s+/g, '-')}-${studentInitials}${fatherInitials}-${uniqueId}`;
+}
+
+function handleRegistration() {
+    const sName = document.getElementById('studentName').value.trim();
+    const fName = document.getElementById('fatherName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const city = document.getElementById('city').value.trim();
+    
+    if (!sName || !fName || !email || !mobile || !city) {
+        showQuizNotification('Registration Error', 'Please fill in all the registration details.', 'error');
+        return;
+    }
+    
+    // Generate access code
+    const generatedCode = generateAccessCode(sName, fName);
+    studentAccessCode = generatedCode;
+
+    studentData = {
+        'Student Name': sName,
+        'Father Name': fName,
+        'Email': email,
+        'Mobile': mobile,
+        'City': city
+    };
+
+    // --- NEW: SEND REGISTRATION DATA TO GOOGLE SHEET ---
+    const registrationDataToSend = {
+        type: 'registration',
+        accessCode: generatedCode,
+        studentName: sName,
+        fatherName: fName,
+        email: email,
+        mobile: mobile,
+        city: city
+    };
+    
+    sendDataToSheet(registrationDataToSend)
+        .then(response => {
+            console.log('Sheet Registration Response:', response);
+            showQuizNotification('Registration Successful', `Your code: ${generatedCode}. Data submitted to sheet.`, 'info');
+        })
+        .catch(error => {
+            console.error('Sheet Registration Error:', error);
+            showQuizNotification('Registration Warning', `Registration saved locally, but sheet submission failed.`, 'warning');
+        });
+    // ----------------------------------------------------
+    
+    // Store data locally
+    localStorage.setItem('studentAccessCode', generatedCode);
+    localStorage.setItem('studentData', JSON.stringify(studentData));
+    
+    const registrations = JSON.parse(localStorage.getItem('wcwRegistrations') || '[]');
+    registrations.push({
+        ...studentData,
+        accessCode: generatedCode,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwRegistrations', JSON.stringify(registrations));
+    
+    
+    // Start the quiz after registration
+    startQuiz('WCW-PHY-03', 'Student', generatedCode);
+}
+
+// Quiz Access Handler
+function checkDeveloperPassword() {
+    devErrorBox.style.display = 'none';
+    if (devPasswordInput.value === DEV_ACCESS_CODE) {
+        showQuizNotification('Access Granted', 'Welcome! You have successfully logged in as a developer.', 'info');
+        startQuiz('WCW-PHY-03', 'Developer', DEV_ACCESS_CODE);
+    } else {
+        devErrorBox.style.display = 'block';
+    }
+}
+
+function accessQuiz(inputCode) {
+    const errorBox = document.getElementById('quiz-error-box');
+    errorBox.style.display = 'none';
+    
+    const storedStudentCode = localStorage.getItem('studentAccessCode');
+    
+    if (inputCode === QUIZ_ACCESS_CODE || inputCode === DEV_ACCESS_CODE || inputCode === storedStudentCode) {
+        showQuizNotification('Access Granted', 'Welcome! You can now start the quiz.', 'info');
+        startQuiz('WCW-PHY-03', 'Student', inputCode);
+    } else {
+        errorBox.style.display = 'block';
+    }
+}
+
+function startQuiz(quizId, userType, code) {
+    currentQuizId = quizId;
+    quizData = quizData_WCW_PHY_03;
+    
+    // Always start fresh - no progress restoration
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    questionTimeLeft = TIME_PER_MCQ;
+    
+    localStorage.setItem('lastAccessCode', code);
+
+    showPage('quiz-page');
+    initQuiz();
+}
+
+// Quiz Logic
+function initQuiz() {
+    quizSubjectEl.textContent = QUIZ_SUBJECT;
+    perMcqTimeEl.textContent = Math.floor(TIME_PER_MCQ / 60);
+    
+    websiteLinkEl.href = WEBSITE_LINK;
+    whatsappContactLinkEl.href = 'https://wa.me/' + WHATSAPP_CONTACT;
+    whatsappCommunityLinkEl.href = WHATSAPP_COMMUNITY;
+    
+    quizTitleEl.textContent = `Test - ID: ${currentQuizId}`;
+    renderQuestionNav();
+    renderQuestion();
+
+    if (totalTimeInterval) clearInterval(totalTimeInterval);
+    if (questionTimeInterval) clearInterval(questionTimeInterval);
+    
+    totalTimeInterval = setInterval(updateTotalTimer, 1000);
+    questionTimeInterval = setInterval(updateQuestionTimer, 1000);
+}
+
+function updateTotalTimer() {
+    if (timeLeft > 0) {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        totalTimerEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    } else {
+        clearInterval(totalTimeInterval);
+        submitTest(true);
+    }
+}
+
+function updateQuestionTimer() {
+    if (questionTimeLeft > 0) {
+        questionTimeLeft--;
+        questionTimerEl.textContent = `${questionTimeLeft}`;
+    } else {
+        questionTimeLeft = TIME_PER_MCQ;
+        navigateQuestion('next');
+    }
+}
+
+function renderQuestionNav() {
+    questionNavEl.innerHTML = '';
+    quizData.forEach((_, index) => {
+        const navItem = document.createElement('div');
+        navItem.classList.add('question-nav-item');
+        navItem.textContent = index + 1;
+        navItem.onclick = () => navigateQuestion(index);
+        
+        if (index === currentQuestion) {
+            navItem.classList.add('current');
+        } else if (userAnswers[index] !== null) {
+            navItem.classList.add('solved');
+        } else if (userAnswers.slice(0, index).some(ans => ans !== null) || index < currentQuestion) {
+             navItem.classList.add('visited');
+        }
+        
+        questionNavEl.appendChild(navItem);
+    });
+    updateProgressBar();
+}
+
+function updateProgressBar() {
+    const solvedCount = userAnswers.filter(answer => answer !== null).length;
+    const progress = (solvedCount / quizData.length) * 100;
+    quizProgressEl.style.width = `${progress}%`;
+}
+
+function renderQuestion() {
+    reasoningEl.style.display = 'none';
+    reasoningBtn.classList.add('disabled');
+    const question = quizData[currentQuestion];
+    questionTextEl.textContent = `${currentQuestion + 1}. ${question.question}`;
+    
+    optionsContainerEl.innerHTML = '';
+    question.options.forEach((option, index) => {
+        const optionEl = document.createElement('div');
+        optionEl.classList.add('option');
+        optionEl.textContent = option;
+        
+        const isAnswered = userAnswers[currentQuestion] !== null;
+
+        if (!isAnswered) {
+            optionEl.onclick = () => selectOption(index);
+        } else {
+            if (index === question.correctAnswer) {
+                optionEl.classList.add('correct');
+            } else if (index === userAnswers[currentQuestion]) {
+                optionEl.classList.add('incorrect');
+            }
+        }
+        
+        if (userAnswers[currentQuestion] === index) {
+            optionEl.classList.add('selected');
+        }
+
+        optionsContainerEl.appendChild(optionEl);
+    });
+    
+    questionTimeLeft = TIME_PER_MCQ;
+    questionTimerEl.textContent = `${questionTimeLeft}`;
+    renderQuestionNav();
+    
+    if (userAnswers[currentQuestion] !== null) {
+        reasoningBtn.classList.remove('disabled');
+    }
+}
+
+function selectOption(optionIndex) {
+    const question = quizData[currentQuestion];
+    userAnswers[currentQuestion] = optionIndex;
+    
+    reasoningBtn.classList.remove('disabled');
+    
+    const options = optionsContainerEl.querySelectorAll('.option');
+    options.forEach((option, index) => {
+        option.onclick = null;
+        option.classList.remove('selected', 'correct', 'incorrect');
+        
+        if (index === question.correctAnswer) {
+            option.classList.add('correct');
+        } else if (index === optionIndex) {
+            option.classList.add('incorrect');
+        }
+        
+        if (index === optionIndex) {
+             option.classList.add('selected');
+        }
+    });
+
+    renderQuestionNav();
+    
+    setTimeout(() => {
+        navigateQuestion('next');
+    }, 800);
+}
+
+function navigateQuestion(direction) {
+    const totalQuestions = quizData.length;
+    let nextIndex;
+
+    if (typeof direction === 'number') {
+        nextIndex = direction;
+    } else if (direction === 'next') {
+        nextIndex = (currentQuestion + 1) % totalQuestions;
+    } else if (direction === 'prev') {
+        nextIndex = (currentQuestion - 1 + totalQuestions) % totalQuestions;
+    } else {
+        return;
+    }
+
+    if (nextIndex === currentQuestion) return;
+    
+    currentQuestion = nextIndex;
+    renderQuestion();
+}
+
+function toggleReasoning() {
+    if (reasoningBtn.classList.contains('disabled')) return;
+    
+    const question = quizData[currentQuestion];
+    if (reasoningEl.style.display === 'block') {
+        reasoningEl.style.display = 'none';
+    } else {
+        reasoningTextEl.textContent = question.reasoning;
+        reasoningEl.style.display = 'block';
+    }
+}
+
+function submitTest(isTimeout = false) {
+    if (!isTimeout && !confirm('Are you sure you want to submit the quiz?')) {
+        return;
+    }
+    
+    clearInterval(totalTimeInterval);
+    clearInterval(questionTimeInterval);
+
+    let correct = 0;
+    let incorrect = 0;
+    let unanswered = 0;
+
+    quizData.forEach((question, index) => {
+        if (userAnswers[index] === null) {
+            unanswered++;
+        } else if (userAnswers[index] === question.correctAnswer) {
+            correct++;
+        } else {
+            incorrect++;
+        }
+    });
+
+    const totalQuestions = quizData.length;
+    const totalScore = (correct * MARK_PER_MCQ) - (incorrect * NEGATIVE_MARKING);
+    const totalMarks = totalQuestions * MARK_PER_MCQ;
+
+    correctCountEl.textContent = correct;
+    incorrectCountEl.textContent = incorrect;
+    unansweredCountEl.textContent = unanswered;
+    
+    const performancePercentage = (correct / totalQuestions) * 100;
+    performanceFillEl.style.width = `${performancePercentage}%`;
+
+    const savedStudentData = JSON.parse(localStorage.getItem('studentData') || '{}');
+    const lastAccessCode = localStorage.getItem('lastAccessCode') || 'N/A';
+    
+    let studentInfoHtml = '';
+    for (const [key, value] of Object.entries(savedStudentData)) {
+        studentInfoHtml += `<tr><td>${key}</td><td>${value}</td></tr>`;
+    }
+    studentInfoHtml += `<tr><td>Access Code Used</td><td>${lastAccessCode}</td></tr>`;
+    studentInfoTable.innerHTML = studentInfoHtml;
+
+    quizResultsTable.innerHTML = `
+        <tr><td>Quiz ID</td><td>${currentQuizId}</td></tr>
+        <tr><td>Total Questions</td><td>${totalQuestions}</td></tr>
+        <tr><td>Correct Answers</td><td>${correct}</td></tr>
+        <tr><td>Incorrect Answers</td><td>${incorrect}</td></tr>
+        <tr><td>Unanswered</td><td>${unanswered}</td></tr>
+        <tr><td>Your Score</td><td>${totalScore} / ${totalMarks}</td></tr>
+    `;
+
+    // --- NEW: SEND QUIZ RESULTS TO GOOGLE SHEET ---
+    if (lastAccessCode && lastAccessCode !== 'N/A') {
+        const resultsDataToSend = {
+            type: 'quiz_result',
+            accessCode: lastAccessCode,
+            quizId: currentQuizId,
+            totalQuestions: totalQuestions,
+            correct: correct,
+            incorrect: incorrect,
+            unanswered: unanswered,
+            totalScore: totalScore,
+            totalMarks: totalMarks,
+            studentName: savedStudentData['Student Name'] || 'Unknown' 
+        };
+
+        sendDataToSheet(resultsDataToSend)
+            .then(response => {
+                console.log('Sheet Results Update Response:', response);
+            })
+            .catch(error => {
+                console.error('Sheet Results Update Error:', error);
+                showQuizNotification('Submission Error', 'Failed to send results to the server sheet.', 'error');
+            });
+    }
+    // ----------------------------------------------------
+
+
+    const results = JSON.parse(localStorage.getItem('wcwQuizResults') || '[]');
+    results.push({
+        studentName: savedStudentData['Student Name'] || 'Unknown',
+        accessCode: lastAccessCode,
+        quizId: currentQuizId,
+        totalQuestions: totalQuestions,
+        correct: correct,
+        incorrect: incorrect,
+        unanswered: unanswered,
+        totalScore: totalScore,
+        totalMarks: totalMarks,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwQuizResults', JSON.stringify(results));
+    
+    showQuizNotification('Quiz Completed!', `Your score: ${totalScore}/${totalMarks}. Check the results page for details.`, 'info');
+    
+    showPage('results-page');
+}
+
+function restartTest() {
+    if (confirm('Are you sure you want to retake the full test? Your current progress will be lost.')) {
+        quizData = quizData_WCW_PHY_03;
+        currentQuestion = 0;
+        userAnswers = Array(quizData.length).fill(null);
+        timeLeft = quizData.length * TIME_PER_MCQ;
+        
+        showPage('quiz-page');
+        initQuiz();
+    }
+}
+
+function retakeIncorrect() {
+    const incorrectIndices = quizData.map((question, index) => {
+        const isIncorrect = userAnswers[index] !== null && 
+                            userAnswers[index] !== question.correctAnswer;
+        return isIncorrect ? index : -1;
+    }).filter(index => index !== -1);
+    
+    if (incorrectIndices.length === 0) {
+        showQuizNotification('No Incorrect Questions', 'You have no incorrect questions to retake!', 'info');
+        return;
+    }
+    
+    quizData = incorrectIndices.map(index => quizData_WCW_PHY_03[index]);
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    
+    showPage('quiz-page');
+    initQuiz();
+}
+
+function viewAllMcqs() {
+    allMcqsList.innerHTML = '';
+    quizData_WCW_PHY_03.forEach((question, index) => {
+        const mcqItem = document.createElement('div');
+        mcqItem.classList.add('all-mcq-item');
+        mcqItem.innerHTML = `
+            <div class="question-text">${index + 1}. ${question.question}</div>
+            <div class="all-mcq-options">
+                ${question.options.map((option, optIndex) => `
+                    <div class="all-mcq-option ${optIndex === question.correctAnswer ? 'correct' : ''}">
+                        ${option}
+                    </div>
+                `).join('')}
+            </div>
+            <div class="all-mcq-reasoning">
+                <strong>Reasoning:</strong> ${question.reasoning}
+            </div>
+        `;
+        allMcqsList.appendChild(mcqItem);
+    });
+    showPage('all-mcqs-page');
+}</script>
